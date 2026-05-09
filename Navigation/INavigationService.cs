@@ -9,9 +9,9 @@ namespace MovieManager.Navigation
 {
     public interface INavigationService
     {
+        event Action<ViewModelBase> OnNavigate;
         void NavigateToLogin();
         void NavigateToRegister();
         void NavigateToShell();
-        void NavigateTo(ViewModelBase viewModel);
     }
 }

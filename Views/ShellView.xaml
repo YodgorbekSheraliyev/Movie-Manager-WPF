@@ -77,7 +77,7 @@
 
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="🏠" FontSize="16"/>
-                            <TextBlock Text="Home" Margin="10,0,0,0"/>
+                            <TextBlock Text="Home" Margin="10,0,0,0" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
 
@@ -98,7 +98,7 @@
 
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="🎬" FontSize="16"/>
-                            <TextBlock Text="Movies" Margin="10,0,0,0"/>
+                            <TextBlock Text="Movies" Margin="10,0,0,0" VerticalAlignment="Center"/>
                         </StackPanel>
 
                     </Button>
@@ -122,7 +122,7 @@
 
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="➕" FontSize="16"/>
-                            <TextBlock Text="Upload Movie" Margin="10,0,0,0"/>
+                            <TextBlock Text="Upload Movie" Margin="10,0,0,0" VerticalAlignment="Center"/>
                         </StackPanel>
 
                     </Button>

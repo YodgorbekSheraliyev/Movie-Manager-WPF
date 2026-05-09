@@ -21,10 +21,7 @@
                             Background="#2B2B2B">
                         <StackPanel>
                             <!-- Poster placeholder -->
-                            <Border Height="130"
-                                    Background="#444"
-                                    Margin="8"
-                                    CornerRadius="6"/>
+                            <Image Width="200" MaxHeight="120" Height="Auto" Source="{Binding PosterUrl}" Stretch="Fill"/>
 
                             <!-- Title -->
                             <TextBlock Text="{Binding Title}"

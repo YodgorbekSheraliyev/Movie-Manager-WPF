@@ -22,7 +22,10 @@ namespace MovieManager.ViewModels
             PlayMovieCommand = new RelayCommand(param =>
             {
                 if (param is Movie movie)
-                    _navigationService.NavigateTo(new VideoPlayerViewModel(movie));
+                {
+                    //_navigationService.NavigateTo(new VideoPlayerViewModel(movie));
+
+                }
             });
         }
 

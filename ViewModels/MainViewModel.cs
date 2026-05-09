@@ -3,7 +3,7 @@ using MovieManager.ViewModels.Base;
 
 namespace MovieManager.ViewModels
 {
-    public class MainViewModel: ViewModelBase
+    public class MainViewModel : ViewModelBase
     {
         private readonly INavigationService _navigationService;
         // Current Active Screen
@@ -19,27 +19,16 @@ namespace MovieManager.ViewModels
             }
         }
 
-        public MainViewModel()
+        public MainViewModel(INavigationService navigationService)
 
         {
-            _navigationService = new NavigationService(this);
+            _navigationService = navigationService;
             //NavigateToLogin();
-            NavigateToShell();
-        }
-
-        public void NavigateToLogin()
-        {
-            CurrentView = new LoginViewModel(_navigationService);
-        }
-
-        public void NavigateToRegister()
-        {
-            CurrentView = new RegisterViewModel(_navigationService);
-        }
-
-        public void NavigateToShell()
-        {
-            CurrentView = new ShellViewModel(_navigationService);
+            _navigationService.OnNavigate += viewmodel =>
+            {
+                CurrentView = viewmodel;
+            };
+            _navigationService.NavigateToShell();
         }
     }
 }

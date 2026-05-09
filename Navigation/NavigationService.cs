@@ -12,23 +12,29 @@ namespace MovieManager.Navigation
     public class NavigationService : INavigationService
     {
         private readonly MainViewModel _main;
-
-        public NavigationService(MainViewModel main)
+        private readonly IServiceProvider _serviceProvider;
+        public event Action<ViewModelBase> OnNavigate;
+        public NavigationService(IServiceProvider serviceProvider)
         {
-            _main = main;
+            _serviceProvider = serviceProvider;
         }
 
         public void NavigateToLogin()
-            => _main.NavigateToLogin();
+        {
+            var vm = _serviceProvider.GetRequiredService<LoginViewModel>();
+            OnNavigate?.Invoke(vm);
+        }
 
         public void NavigateToRegister()
-            => _main.NavigateToRegister();
+        {
+            var vm = _serviceProvider.GetRequiredService<RegisterViewModel>();
+            OnNavigate?.Invoke(vm);
+        }
 
         public void NavigateToShell()
-            => _main.NavigateToShell();
-        public void NavigateTo(ViewModelBase viewModel)
         {
-            _main.CurrentView = viewModel;
+            var vm = _serviceProvider.GetRequiredService<ShellViewModel>();
+            OnNavigate?.Invoke(vm);
         }
     }
 }

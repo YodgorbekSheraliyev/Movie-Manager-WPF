@@ -39,8 +39,9 @@
                                 Background="White" CornerRadius="10" 
                                 BorderBrush="#CCC" BorderThickness="2">
                             <StackPanel>
-                                <Rectangle Height="80" RadiusX="6" RadiusY="6" Fill="#EEE" Margin="0,0,0,10"/>
+                                <!--<Rectangle Height="80" RadiusX="6" RadiusY="6" Fill="#EEE" Margin="0,0,0,10"/> -->
                                 <!-- Thumbnail Placeholder -->
+                                <Image Height="Auto" MaxHeight="120" Width="200" Source="{Binding PosterUrl}" Stretch="Fill"/>
 
                                 <!-- Movie Info -->
                                 <TextBlock Text="{Binding Title}" FontWeight="Bold" FontSize="16" TextWrapping="Wrap"/>

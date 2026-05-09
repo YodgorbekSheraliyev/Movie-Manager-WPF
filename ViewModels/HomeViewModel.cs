@@ -29,13 +29,13 @@ namespace MovieManager.ViewModels
         public ICommand OpenMovieCommand { get; }
         public ICommand OpenMoviesLibraryCommand { get; }
 
-        public HomeViewModel(INavigationService navigationService = null)
+        public HomeViewModel(INavigationService navigationService)
         {
             _navigationService = navigationService;
             RecentMovies = new ObservableCollection<Movie>
             {
-                new Movie { Title = "Inception", Genre = "Sci-Fi", Year = 2010 },
-                new Movie { Title = "The Dark Knight", Genre = "Action", Year = 2008 },
+                new Movie { Title = "Inception", Genre = "Sci-Fi", Year = 2010, PosterUrl="https://cdn.pixabay.com/photo/2023/07/20/00/02/retro-8138124_1280.png" },
+                new Movie { Title = "The Dark Knight", Genre = "Action", Year = 2008, PosterUrl="/Images/IMG_0810.PNG" },
                 new Movie { Title = "Interstellar", Genre = "Sci-Fi", Year = 2014 },
                 new Movie { Title = "Inception", Genre = "Sci-Fi", Year = 2010 },
                 new Movie { Title = "The Dark Knight", Genre = "Action", Year = 2008 },

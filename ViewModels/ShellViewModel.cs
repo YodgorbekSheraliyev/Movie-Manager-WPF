@@ -1,4 +1,5 @@
-﻿using MovieManager.Helpers;
+﻿using Microsoft.Extensions.DependencyInjection;
+using MovieManager.Helpers;
 using MovieManager.Navigation;
 using MovieManager.Services;
 using MovieManager.ViewModels.Base;
@@ -9,6 +10,7 @@ namespace MovieManager.ViewModels
     public class ShellViewModel: ViewModelBase
     {
         private readonly INavigationService _navigationService;
+        private readonly IServiceProvider _serviceProvider;
 
         private ViewModelBase _currentPage;
         public ViewModelBase CurrentPage
@@ -31,17 +33,18 @@ namespace MovieManager.ViewModels
                 OnPropertyChanged(nameof(SelectedPage));
             }
         }
-        public ShellViewModel(INavigationService navigationService)
+        public ShellViewModel(INavigationService navigationService, IServiceProvider serviceProvider)
         {
             _navigationService = navigationService;
+            _serviceProvider = serviceProvider;
 
             NavigateHomeCommand = new RelayCommand(NavigateHome);
             NavigateMoviesCommand = new RelayCommand(NavigateMovies);
             LogoutCommand = new RelayCommand(Logout);
             NavigateUploadMovieCommand = new RelayCommand(NavigateUploadMovie);
 
-            HomeViewModel = new HomeViewModel();
-            MoviesViewModel = new MoviesViewModel(_navigationService, new MovieService());
+            HomeViewModel = _serviceProvider.GetRequiredService<HomeViewModel>();
+            MoviesViewModel = _serviceProvider.GetRequiredService<MoviesViewModel>();
 
             // Default page
             CurrentPage = HomeViewModel;
@@ -59,7 +62,7 @@ namespace MovieManager.ViewModels
 
         private void NavigateUploadMovie(object param)
         {
-            CurrentPage = new UploadMovieViewModel();
+            CurrentPage = _serviceProvider.GetRequiredService<UploadMovieViewModel>();
             SelectedPage = AppPage.UploadMovie;
         }
 
@@ -72,12 +75,12 @@ namespace MovieManager.ViewModels
         }
         private void NavigateHome(object param)
         {
-            CurrentPage = new HomeViewModel();
+            CurrentPage = _serviceProvider.GetRequiredService<HomeViewModel>();
             SelectedPage = AppPage.Home;
         }
         private void NavigateMovies(object param)
         {
-            CurrentPage = new MoviesViewModel(_navigationService, new MovieService());
+            CurrentPage = _serviceProvider.GetRequiredService<MoviesViewModel>();
             SelectedPage = AppPage.Movies;
         }
     }
