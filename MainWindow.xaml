@@ -5,8 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:MovieManager"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
-
-    </Grid>
+        Icon="Images/Icons/icon.ico"
+        Title="Movie Manager" Height="700" Width="1200">
+    <ContentControl Content="{Binding CurrentView}"/>
 </Window>

@@ -8,4 +8,34 @@
     <UseWPF>true</UseWPF>
   </PropertyGroup>
 
+  <ItemGroup>
+    <None Remove="Assets\2026-03-17 06-54-19.mp4" />
+    <None Remove="Images\Icons\icon.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Controls\" />
+    <Folder Include="Components\" />
+    <Folder Include="Api\" />
+    <Folder Include="Resources\" />
+    <Folder Include="Views\Dashboard\" />
+    <Folder Include="Views\Movies\" />
+    <Folder Include="Views\Admin\" />
+    <Folder Include="Views\Settings\" />
+    <Folder Include="Views\Watchlist\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\2026-03-17 06-54-19.mp4">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Resource Include="Images\Icons\icon.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+  </ItemGroup>
+
 </Project>
