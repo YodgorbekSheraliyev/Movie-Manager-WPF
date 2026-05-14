@@ -8,7 +8,7 @@
              mc:Ignorable="d" 
              Background="#ECF0F1"
              d:DesignHeight="450" d:DesignWidth="800">
-    
+
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -35,12 +35,15 @@
 
                 <!-- DROP AREA -->
                 <Border Background="White"
-                        CornerRadius="10"
-                        Height="200"
-                        BorderBrush="#BDC3C7"
-                        BorderThickness="2"
-                        Padding="10"
-                        Margin="0,0,10,20">
+                    CornerRadius="10"
+                    Height="200"
+                    BorderBrush="#BDC3C7"
+                    BorderThickness="2"
+                    Padding="10"
+                    AllowDrop="True"
+                    Drop="DropArea_Drop"
+                    DragOver="DropArea_DragOver">
+
 
                     <StackPanel HorizontalAlignment="Center"
                                 VerticalAlignment="Center">
@@ -65,15 +68,8 @@
                         BorderBrush="#BDC3C7"
                         BorderThickness="1"
                         Padding="10">
-
-                    <Grid>
-                        <TextBlock Text="Poster Preview"
-                                   Foreground="#7F8C8D"
-                                   HorizontalAlignment="Center"
-                                   VerticalAlignment="Center"/>
-
-                        <!-- Replace later with Image binding -->
-                    </Grid>
+                    <Image Source="{Binding PosterImage}" Stretch="Fill"
+                        Width="300" MaxHeight="220" Height="200"/>
 
                 </Border>
 
@@ -88,23 +84,26 @@
 
                 <StackPanel Margin="10">
 
-                    <TextBox Tag="Movie Title"
+                    <TextBlock Text="{Binding SelectedFilePath}"
+                               Foreground="#2C3E50"
+                               Margin="10"/>
+                    <TextBox Text="{Binding MovieTitle, Mode=TwoWay}"
                              Style="{StaticResource PlaceholderTextBox}"
                              Margin="0,5"/>
 
-                    <TextBox Tag="Year"
+                    <TextBox Text="{Binding Year, Mode=TwoWay}"
                              Style="{StaticResource PlaceholderTextBox}"
                              Margin="0,5"/>
 
-                    <TextBox Tag="Genre"
+                    <TextBox Text="{Binding Genre, Mode=TwoWay}"
                              Style="{StaticResource PlaceholderTextBox}"
                              Margin="0,5"/>
 
-                    <TextBox Tag="Rating (0-10)"
+                    <TextBox Text="{Binding Rating, Mode=TwoWay}"
                              Style="{StaticResource PlaceholderTextBox}"
                              Margin="0,5"/>
 
-                    <TextBox Tag="Description"
+                    <TextBox Text="{Binding Description, Mode=TwoWay}"
                              Height="120"
                              TextWrapping="Wrap"
                              AcceptsReturn="True"
@@ -152,6 +151,7 @@
             <Button Content="Publish"
                     Margin="5"
                     Padding="15,8"
+                    Command="{Binding PublishMovieCommand}"
                     Background="#16A085"
                     Foreground="White"/>
 

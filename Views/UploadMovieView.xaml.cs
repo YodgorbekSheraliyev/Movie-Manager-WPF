@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MovieManager.ViewModels;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -24,5 +25,27 @@ namespace MovieManager.Views
         {
             InitializeComponent();
         }
+
+        private void DropArea_DragOver(object sender, DragEventArgs e)
+        {
+            if (e.Data.GetDataPresent(DataFormats.FileDrop))
+                e.Effects = DragDropEffects.Copy;
+            else
+                e.Effects = DragDropEffects.None;
+
+            e.Handled = true;
+        }
+
+        private void DropArea_Drop(object sender, DragEventArgs e)
+        {
+            if (DataContext is UploadMovieViewModel vm &&
+                e.Data.GetData(DataFormats.FileDrop) is string[] files &&
+                files.Any())
+            {
+                //MessageBox.Show(files[0].Length.ToString());
+                vm.OnMovieDropped(files[0]);
+            }
+        }
     }
+    
 }

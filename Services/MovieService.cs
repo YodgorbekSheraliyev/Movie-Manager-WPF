@@ -27,5 +27,13 @@ namespace MovieManager.Services
 
             //return [];
         }
+
+        public async Task UploadMovie()
+        {
+            using HttpClient httpClient = new HttpClient();
+            using MultipartFormDataContent? form = new MultipartFormDataContent();
+
+            form.Add(new StringContent(""), "");
+        }
     }
 }
